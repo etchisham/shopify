@@ -17,7 +17,7 @@
   </button>
   <div class="collection-list__grid">
 
-    {% assign allowed_collections = 'necklaces,rings,collections,bracelets,keychains,pendants' | split: ',' %}
+    {% assign allowed_collections = 'necklaces,rings,collections,bracelets,personalized-jewelry,keychains,pendants' | split: ',' %}
 
     {% for handle in allowed_collections %}
       {% assign collection = collections[handle] %}
@@ -45,6 +45,8 @@
                 <h3 class="collection-card__title">
                   {%- if handle == 'collections' -%}
                     {{ 'navigation.collections' | t }}
+                  {%- elsif handle == 'personalized-jewelry' -%}
+                    {{ 'navigation.personalized' | t }}
                   {%- else -%}
                     {{ collection.title | escape }}
                   {%- endif -%}
