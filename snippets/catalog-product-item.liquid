@@ -9,6 +9,21 @@
   assign product_colors = ''
   assign product_available = product.available
 
+  assign product_shop = ''
+
+  for product_collection in product.collections
+    case product_collection.handle
+      when 'personalized-jewelry'
+        assign product_shop = product_shop | append: 'personalizable|'
+      when 'new-arrivals'
+        assign product_shop = product_shop | append: 'new_arrivals|'
+      when 'sales'
+        assign product_shop = product_shop | append: 'on_sale|'
+      when 'best-sellers'
+        assign product_shop = product_shop | append: 'best_sellers|'
+    endcase
+  endfor
+
   # The filters compare colours by their English names. The names are normalised here,
   # so the Color filter keeps working on the Arabic site even if the option name or
   # values were translated.
@@ -52,6 +67,7 @@
   data-product-price="{{ product.price | divided_by: 100.0 }}"
   data-product-available="{{ product_available }}"
   data-product-colors="{{ product_colors | escape }}"
+  data-product-shop="{{ product_shop }}"
 >
 
   <script type="application/json" data-variant-data>
