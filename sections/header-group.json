@@ -40,6 +40,8 @@
       "settings": {
         "all_products_collection": "all-products",
         "contact_link": "shopify://pages/contact",
+        "show_personalized": true,
+        "personalized_link": "shopify://collections/personalized-jewelry",
         "show_new_arrivals": true,
         "new_arrivals_link": "shopify://collections/new-arrivals",
         "show_best_sellers": true,
