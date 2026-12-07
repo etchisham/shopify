@@ -325,6 +325,41 @@
 
       </div>
 
+      <!-- SHOP BY -->
+
+      <div class="hilya-filter-group is-open">
+
+        <button type="button" class="hilya-filter-group__toggle" data-filter-toggle>
+          <span>{{ 'facets.shop_by' | t }}</span>
+          <span class="hilya-filter-chevron" aria-hidden="true"></span>
+        </button>
+
+        <div class="hilya-filter-group__content">
+
+          <label class="hilya-filter-option">
+            <input type="checkbox" name="shop_by" value="personalizable">
+            <span>{{ 'facets.personalizable' | t }}</span>
+          </label>
+
+          <label class="hilya-filter-option">
+            <input type="checkbox" name="shop_by" value="new_arrivals">
+            <span>{{ 'navigation.new_arrivals' | t }}</span>
+          </label>
+
+          <label class="hilya-filter-option">
+            <input type="checkbox" name="shop_by" value="on_sale">
+            <span>{{ 'facets.on_sale' | t }}</span>
+          </label>
+
+          <label class="hilya-filter-option">
+            <input type="checkbox" name="shop_by" value="best_sellers">
+            <span>{{ 'navigation.best_sellers' | t }}</span>
+          </label>
+
+        </div>
+
+      </div>
+
     </form>
 
   </aside>
@@ -2428,12 +2463,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const productTypes = getCheckedValues('product_type');
 
+    const shopBy = getCheckedValues('shop_by');
+
     const minPrice = currentMinPrice;
 
     const maxPrice = currentMaxPrice;
 
 
     const isFiltering =
+      shopBy.length > 0 ||
       availability.length > 0 ||
       colors.length > 0 ||
       productTypes.length > 0 ||
@@ -2446,6 +2484,7 @@ document.addEventListener('DOMContentLoaded', function () {
       availability.join(','),
       colors.join(','),
       productTypes.join(','),
+      shopBy.join(','),
       minPrice,
       maxPrice
     ].join('|');
@@ -2510,6 +2549,21 @@ document.addEventListener('DOMContentLoaded', function () {
           matches = false;
 
         }
+
+      }
+
+
+      /* SHOP BY */
+
+      if (matches && shopBy.length > 0) {
+
+        const itemShop = String(item.dataset.productShop || '').split('|');
+
+        matches = shopBy.some(function (value) {
+
+          return itemShop.includes(value);
+
+        });
 
       }
 
@@ -2669,6 +2723,7 @@ document.addEventListener('DOMContentLoaded', function () {
       availability.length +
       colors.length +
       productTypes.length +
+      shopBy.length +
       (minPrice > filterPriceMin ? 1 : 0) +
       (maxPrice < filterPriceMax ? 1 : 0);
 
@@ -2705,11 +2760,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const containers = [activeFilters, activeFiltersMobile].filter(Boolean);
 
+    const shopBy = getCheckedValues('shop_by');
+
     containers.forEach(function (container) {
 
       container.innerHTML = '';
 
       const hasFilters =
+        shopBy.length > 0 ||
         availability.length > 0 ||
         colors.length > 0 ||
         productTypes.length > 0 ||
@@ -2768,6 +2826,13 @@ document.addEventListener('DOMContentLoaded', function () {
           'product_type',
           value
         );
+
+      });
+
+
+      shopBy.forEach(function (value) {
+
+        addChip(container, labelFor('shop_by', value, value), 'shop_by', value);
 
       });
 
