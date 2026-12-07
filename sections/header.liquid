@@ -1177,13 +1177,14 @@ body:has(.site-header--over-hero) .shopify-section:has(> .hero) {
               {{ 'navigation.rings' | t }}
             </a>
 
+            <a href="{{ routes.collections_url }}/bracelets">
+              {{ 'navigation.bracelets' | t }}
+            </a>
+
             <a href="{{ routes.collections_url }}/pendants">
               {{ 'navigation.pendants' | t }}
             </a>
 
-            <a href="{{ routes.collections_url }}/bracelets">
-              {{ 'navigation.bracelets' | t }}
-            </a>
 
             <a href="{{ routes.collections_url }}/keychains">
               {{ 'navigation.keychains' | t }}
@@ -1192,6 +1193,16 @@ body:has(.site-header--over-hero) .shopify-section:has(> .hero) {
           </div>
 
         </details>
+
+
+        {% if section.settings.show_personalized
+          and section.settings.personalized_link != blank %}
+
+          <a href="{{ section.settings.personalized_link }}">
+            {{ 'navigation.personalized' | t }}
+          </a>
+
+        {% endif %}
 
 
         {% if section.settings.show_new_arrivals
@@ -1342,6 +1353,15 @@ body:has(.site-header--over-hero) .shopify-section:has(> .hero) {
           </a>
 
 
+          {% if section.settings.show_personalized
+            and section.settings.personalized_link != blank %}
+
+            <a href="{{ section.settings.personalized_link }}">
+              {{ 'navigation.personalized' | t }}
+            </a>
+
+          {% endif %}
+
           {% if section.settings.show_new_arrivals
             and section.settings.new_arrivals_link != blank %}
 
@@ -1450,12 +1470,12 @@ body:has(.site-header--over-hero) .shopify-section:has(> .hero) {
             {{ 'navigation.rings' | t }}
           </a>
 
-          <a href="{{ routes.collections_url }}/pendants">
-            {{ 'navigation.pendants' | t }}
-          </a>
-
           <a href="{{ routes.collections_url }}/bracelets">
             {{ 'navigation.bracelets' | t }}
+          </a>
+
+          <a href="{{ routes.collections_url }}/pendants">
+            {{ 'navigation.pendants' | t }}
           </a>
 
           <a href="{{ routes.collections_url }}/keychains">
@@ -1864,6 +1884,19 @@ body:has(.site-header--over-hero) .shopify-section:has(> .hero) {
       "type": "url",
       "id": "contact_link",
       "label": "Contact Us link"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_personalized",
+      "label": "Show Personalized",
+      "default": true
+    },
+
+    {
+      "type": "url",
+      "id": "personalized_link",
+      "label": "Personalized link"
     },
 
     {
