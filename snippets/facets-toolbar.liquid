@@ -2559,7 +2559,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const itemShop = String(item.dataset.productShop || '').split('|');
 
-        matches = shopBy.some(function (value) {
+        matches = shopBy.every(function (value) {
 
           return itemShop.includes(value);
 
