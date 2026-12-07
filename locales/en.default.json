@@ -250,6 +250,9 @@
     "gold_plated": "Gold Plated",
     "silver_plated": "Silver Plated",
     "product_type": "Product Type",
+    "shop_by": "Shop By",
+    "personalizable": "Personalizable",
+    "on_sale": "On Sale",
     "filtered_by": "FILTERED BY",
     "clear_all_caps": "CLEAR ALL",
     "remove_filter": "Remove {{ label }}"
