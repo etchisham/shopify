@@ -24,6 +24,10 @@
         <a href="{{ section.settings.all_products_link }}">{{ 'navigation.all_products' | t }}</a>
       {% endif %}
 
+      {% if section.settings.personalized_link != blank %}
+        <a href="{{ section.settings.personalized_link }}">{{ 'navigation.personalized' | t }}</a>
+      {% endif %}
+
       {% if section.settings.new_arrivals_link != blank %}
         <a href="{{ section.settings.new_arrivals_link }}">{{ 'navigation.new_arrivals' | t }}</a>
       {% endif %}
@@ -53,12 +57,12 @@
         <a href="{{ section.settings.rings_link }}">{{ 'navigation.rings' | t }}</a>
       {% endif %}
 
-      {% if section.settings.pendants_link != blank %}
-        <a href="{{ section.settings.pendants_link }}">{{ 'navigation.pendants' | t }}</a>
-      {% endif %}
-
       {% if section.settings.bracelets_link != blank %}
         <a href="{{ section.settings.bracelets_link }}">{{ 'navigation.bracelets' | t }}</a>
+      {% endif %}
+
+      {% if section.settings.pendants_link != blank %}
+        <a href="{{ section.settings.pendants_link }}">{{ 'navigation.pendants' | t }}</a>
       {% endif %}
 
       {% if section.settings.keychains_link != blank %}
