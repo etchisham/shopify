@@ -438,7 +438,7 @@
     });
 
 
-    /* Personalization (tags: Name, Date, Letter) */
+        /* Personalization (tags: Name, Date, Letter, plus Name-2 / Name-3 and so on for more fields) */
 
     const makeField = (label, input) => {
       const id = 'QuickViewField-' + input.getAttribute('name').replace(/\W+/g, '');
@@ -449,35 +449,38 @@
 
     const fields = [];
 
-    if (tags.includes('Name')) {
-      fields.push(
-        makeField(
-          text.name,
-          el('input', {
-            type: 'text',
-            name: 'properties[Name]',
-            maxlength: 100,
-            required: true,
-            autocomplete: 'off',
-            placeholder: text.namePlaceholder
-          })
-        )
-      );
-    }
+    /* One field per piece: numbered only when there is more than one */
+    const addFields = (tag, label, build) => {
+      if (!tags.includes(tag)) return;
 
-    if (tags.includes('Date')) {
-      fields.push(
-        makeField(
-          text.date,
-          el('input', { type: 'date', name: 'properties[Date]', required: true })
-        )
-      );
-    }
+      const count = tags.includes(tag + '-3') ? 3 : tags.includes(tag + '-2') ? 2 : 1;
 
-    if (tags.includes('Letter')) {
+      for (let i = 1; i <= count; i++) {
+        const suffix = count > 1 ? ' ' + i : '';
+
+        fields.push(makeField(label + suffix, build('properties[' + tag + suffix + ']')));
+      }
+    };
+
+    addFields('Name', text.name, (name) =>
+      el('input', {
+        type: 'text',
+        name,
+        maxlength: 100,
+        required: true,
+        autocomplete: 'off',
+        placeholder: text.namePlaceholder
+      })
+    );
+
+    addFields('Date', text.date, (name) =>
+      el('input', { type: 'date', name, required: true })
+    );
+
+    addFields('Letter', text.letter, (name) => {
       const letter = el('input', {
         type: 'text',
-        name: 'properties[Letter]',
+        name,
         class: 'quick-view__letter',
         maxlength: 1,
         required: true,
@@ -503,8 +506,8 @@
       letter.addEventListener('input', clean);
       letter.addEventListener('compositionend', () => clean());
 
-      fields.push(makeField(text.letter, letter));
-    }
+      return letter;
+    });
 
     if (fields.length) {
       form.append(
@@ -517,8 +520,7 @@
         ])
       );
     }
-
-
+    
     /* Quantity */
 
     ui.quantity = el('input', {
