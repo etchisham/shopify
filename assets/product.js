@@ -1047,56 +1047,44 @@ node.addEventListener(
     const form = root.querySelector('.product-form');
     if (!form) return;
 
-    const letterError = 'Please enter one letter (Arabic or English).';
+    const selector =
+      '[data-personalization-name], [data-personalization-date], [data-personalization-letter]';
 
-    const isOneLetter = (value) => /^\p{L}$/u.test(value);
+    const errorFor = (input) => {
+      const value = input.value.trim();
+
+      if (input.matches('[data-personalization-letter]')) {
+        return /^\p{L}$/u.test(value) ? '' : root.dataset.letterError;
+      }
+
+      if (value) return '';
+
+      return input.matches('[data-personalization-date]')
+        ? root.dataset.dateError
+        : root.dataset.nameError;
+    };
 
     /* Keep only the first letter while typing */
     const cleanLetter = (input) => {
       const first = Array.from(input.value.replace(/[^\p{L}]/gu, ''))[0] || '';
 
       if (input.value !== first) input.value = first;
-
-      input.setCustomValidity('');
     };
 
     form.addEventListener(
       'submit',
       (event) => {
-        const nameRequired = root.dataset.nameRequired === 'true';
-        const dateRequired = root.dataset.dateRequired === 'true';
-        const letterRequired = root.dataset.letterRequired === 'true';
+        for (const input of form.querySelectorAll(selector)) {
+          const message = errorFor(input);
 
-        const name = form.querySelector('[data-personalization-name]');
-        const date = form.querySelector('[data-personalization-date]');
-        const letter = form.querySelector('[data-personalization-letter]');
+          input.setCustomValidity(message || '');
 
-        if (nameRequired && name && !name.value.trim()) {
-          event.preventDefault();
-          name.setCustomValidity('Please enter the name.');
-          name.reportValidity();
-          return;
+          if (message) {
+            event.preventDefault();
+            input.reportValidity();
+            return;
+          }
         }
-
-        if (name) name.setCustomValidity('');
-
-        if (dateRequired && date && !date.value) {
-          event.preventDefault();
-          date.setCustomValidity('Please select the date.');
-          date.reportValidity();
-          return;
-        }
-
-        if (date) date.setCustomValidity('');
-
-        if (letterRequired && letter && !isOneLetter(letter.value.trim())) {
-          event.preventDefault();
-          letter.setCustomValidity(letterError);
-          letter.reportValidity();
-          return;
-        }
-
-        if (letter) letter.setCustomValidity('');
       },
       { capture: true, signal }
     );
@@ -1104,19 +1092,14 @@ node.addEventListener(
     form.addEventListener(
       'input',
       (event) => {
-        if (event.target.matches('[data-personalization-letter]')) {
-          /* Do not touch the text while an Arabic keyboard is still composing it */
-          if (!event.isComposing) cleanLetter(event.target);
-          return;
+        if (!event.target.matches(selector)) return;
+
+        /* Do not touch the text while an Arabic keyboard is still composing it */
+        if (event.target.matches('[data-personalization-letter]') && !event.isComposing) {
+          cleanLetter(event.target);
         }
 
-        if (
-          event.target.matches(
-            '[data-personalization-name], [data-personalization-date]'
-          )
-        ) {
-          event.target.setCustomValidity('');
-        }
+        event.target.setCustomValidity('');
       },
       { signal }
     );
