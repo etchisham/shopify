@@ -1176,8 +1176,6 @@ node.addEventListener(
      collection the product happens to belong to.
   ========================================================= */
 
-  const BACK_TO = 'Back to';
-  const BACK_TO_SEARCH = 'Back to search results';
 
   function backNavigation(root, signal) {
   const ready = () => root.removeAttribute('data-back-pending');
@@ -1209,15 +1207,15 @@ node.addEventListener(
 
   const apply = (title) => {
     if (title) {
-      if (backLabel) backLabel.textContent = `${BACK_TO} ${title}`;
+      if (backLabel) backLabel.textContent = root.dataset.backTo.replace('__TITLE__', title);
       if (crumb) crumb.textContent = title;
     }
     ready();
   };
 
   if (isSearch) {
-    if (backLabel) backLabel.textContent = BACK_TO_SEARCH;
-    if (crumb) crumb.textContent = BACK_TO_SEARCH.replace(/^Back to /, '');
+    if (backLabel) backLabel.textContent = root.dataset.backSearch;
+    if (crumb) crumb.textContent = root.dataset.searchTitle;
     return ready();
   }
 
