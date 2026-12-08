@@ -50,6 +50,31 @@
   if custom_count > 1
     assign custom_label = 'products.product.personalized' | t
   endif
+  
+  assign name_count = 1
+  assign date_count = 1
+  assign letter_count = 1
+
+  if product.tags contains 'Name-2'
+    assign name_count = 2
+  endif
+  if product.tags contains 'Name-3'
+    assign name_count = 3
+  endif
+
+  if product.tags contains 'Date-2'
+    assign date_count = 2
+  endif
+  if product.tags contains 'Date-3'
+    assign date_count = 3
+  endif
+
+  if product.tags contains 'Letter-2'
+    assign letter_count = 2
+  endif
+  if product.tags contains 'Letter-3'
+    assign letter_count = 3
+  endif
 %}
 
 <article
@@ -268,7 +293,7 @@
             section_settings: section.settings
           %}
 
-          {% if has_name_tag or has_date_tag or has_letter_tag %}
+             {% if has_name_tag or has_date_tag or has_letter_tag %}
 
             <div class="product-personalization">
 
@@ -278,63 +303,81 @@
               </div>
 
               {% if has_name_tag %}
+                {% for i in (1..name_count) %}
+                  {% liquid
+                    assign suffix = ''
+                    if name_count > 1
+                      assign suffix = ' ' | append: i
+                    endif
+                  %}
+                  <div class="product-form__field">
+                    <label for="ProductName-{{ section.id }}-{{ i }}">
+                      {{ 'products.details.personalization_name' | t }}{{ suffix }}
+                    </label>
 
-                <div class="product-form__field">
-                  <label for="ProductName-{{ section.id }}">
-                    {{ 'products.details.personalization_name' | t }}
-                  </label>
-
-                  <input
-                    id="ProductName-{{ section.id }}"
-                    type="text"
-                    name="properties[Name]"
-                    maxlength="100"
-                    autocomplete="name"
-                    required
-                    data-personalization-name
-                    placeholder="{{ 'products.details.personalization_name_placeholder' | t | escape }}"
-                  >
-                </div>
-
+                    <input
+                      id="ProductName-{{ section.id }}-{{ i }}"
+                      type="text"
+                      name="properties[Name{{ suffix }}]"
+                      maxlength="100"
+                      autocomplete="off"
+                      required
+                      data-personalization-name
+                      placeholder="{{ 'products.details.personalization_name_placeholder' | t | escape }}"
+                    >
+                  </div>
+                {% endfor %}
               {% endif %}
 
               {% if has_date_tag %}
+                {% for i in (1..date_count) %}
+                  {% liquid
+                    assign suffix = ''
+                    if date_count > 1
+                      assign suffix = ' ' | append: i
+                    endif
+                  %}
+                  <div class="product-form__field">
+                    <label for="ProductDate-{{ section.id }}-{{ i }}">
+                      {{ 'products.details.personalization_date' | t }}{{ suffix }}
+                    </label>
 
-                <div class="product-form__field">
-                  <label for="ProductDate-{{ section.id }}">
-                    {{ 'products.details.personalization_date' | t }}
-                  </label>
-
-                  <input
-                    id="ProductDate-{{ section.id }}"
-                    type="date"
-                    name="properties[Date]"
-                    required
-                    data-personalization-date
-                  >
-                </div>
-
+                    <input
+                      id="ProductDate-{{ section.id }}-{{ i }}"
+                      type="date"
+                      name="properties[Date{{ suffix }}]"
+                      required
+                      data-personalization-date
+                    >
+                  </div>
+                {% endfor %}
               {% endif %}
 
               {% if has_letter_tag %}
+                {% for i in (1..letter_count) %}
+                  {% liquid
+                    assign suffix = ''
+                    if letter_count > 1
+                      assign suffix = ' ' | append: i
+                    endif
+                  %}
+                  <div class="product-form__field">
+                    <label for="ProductLetter-{{ section.id }}-{{ i }}">
+                      {{ 'products.details.personalization_letter' | t }}{{ suffix }}
+                    </label>
 
-                <div class="product-form__field">
-                  <label for="ProductLetter-{{ section.id }}">
-                    {{ 'products.details.personalization_letter' | t }}
-                  </label>
-
-                  <input
-                    id="ProductLetter-{{ section.id }}"
-                    type="text"
-                    name="properties[Letter]"
-                    maxlength="1"
-                    autocomplete="off"
-                    required
-                    data-personalization-letter
-                    placeholder="{{ 'products.details.personalization_letter_placeholder' | t | escape }}"
-                  >
-                </div>
-
+                    <input
+                      id="ProductLetter-{{ section.id }}-{{ i }}"
+                      type="text"
+                      name="properties[Letter{{ suffix }}]"
+                      maxlength="1"
+                      autocomplete="off"
+                      required
+                      data-personalization-letter
+                      placeholder="{{ 'products.details.personalization_letter_placeholder' | t | escape }}"
+                    >
+                  </div>
+                {% endfor %}
               {% endif %}
 
             </div>
