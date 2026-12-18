@@ -997,17 +997,21 @@
 /* everything is centered: the eyebrow, the heading, the text, the button and the countdown, then the display window */
 
 .sales__content {
+  position: relative;
+  z-index: 1; /* the text and the button sit above the display window, which starts a little higher, so the button can be clicked */
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0 10px 10px;
   text-align: center;
+  pointer-events: none; /* the empty space around the text does not block dragging the tags */
 }
 
 .sales__body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  pointer-events: auto; /* the text and the button stay clickable */
 }
 
 /* OFFER BAR (shown only when it has text and is switched on): a strip a little below the top of the section */
