@@ -776,6 +776,7 @@
 
       velocity = 0;
       target = null;
+      needsSnap = false; /* catching the tags stops the pending settle, so it cannot pull them back while the finger is down */
     });
 
     stage.addEventListener('pointermove', (event) => {
@@ -791,6 +792,8 @@
         stage.classList.add('is-dragging');
       }
 
+      target = null;
+      velocity = 0;
       offset = drag.start + sign * dx;
 
       drag.samples.push({ time: event.timeStamp, x: event.clientX });
@@ -819,6 +822,11 @@
         suppressClick = true;
         setTimeout(() => { suppressClick = false; }, 60);
         stage.classList.remove('is-dragging');
+        wake();
+      } else if (!fixed) {
+        /* a quick touch that did not move: the tags were caught, so let them settle on the nearest tag */
+        needsSnap = true;
+        lastInput = performance.now();
         wake();
       }
 
